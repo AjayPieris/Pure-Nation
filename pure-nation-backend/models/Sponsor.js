@@ -24,10 +24,10 @@ const SponsorSchema = new mongoose.Schema({
     required: true
   },
 
-  featured: {
-    type: Boolean,
-    default: false
-  },
+isFeatured: {
+  type: Boolean,
+  default: false
+},
 
   logoUrl: {
     type: String

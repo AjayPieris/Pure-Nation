@@ -1,6 +1,6 @@
-const Event = require('../models/Event');
-const User = require('../models/User');
-const Participation = require('../models/Participation');
+const Event = require("../models/Event");
+const User = require("../models/User");
+const Participation = require("../models/Participation");
 
 // GET /api/events
 exports.getAllEvents = async (req, res) => {
@@ -22,11 +22,12 @@ exports.getAllEvents = async (req, res) => {
       })
     );
 
+
     res.status(200).json(eventsWithApprovedCount);
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Error fetching events',
+      message: "Error fetching events",
       error: error.message,
     });
   }
@@ -39,7 +40,7 @@ exports.registerForEvent = async (req, res) => {
   if (!userId || !eventId) {
     return res.status(400).json({
       success: false,
-      message: 'Both userId and eventId are required',
+      message: "Both userId and eventId are required",
     });
   }
 
@@ -50,7 +51,7 @@ exports.registerForEvent = async (req, res) => {
     if (!event || !user) {
       return res.status(404).json({
         success: false,
-        message: 'User or Event not found',
+        message: "User or Event not found",
       });
     }
 
@@ -63,7 +64,7 @@ exports.registerForEvent = async (req, res) => {
     if (event.maxParticipants && approvedCount >= event.maxParticipants) {
       return res.status(400).json({
         success: false,
-        message: 'Event has reached maximum capacity',
+        message: "Event has reached maximum capacity",
       });
     }
 
@@ -71,7 +72,7 @@ exports.registerForEvent = async (req, res) => {
     if (existing) {
       return res.status(409).json({
         success: false,
-        message: 'Already registered for this event',
+        message: "Already registered for this event",
       });
     }
 
@@ -87,12 +88,13 @@ exports.registerForEvent = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Registered successfully. Pending proof submission and admin approval.',
+      message:
+        "Registered successfully. Pending proof submission and admin approval.",
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Event registration failed',
+      message: "Event registration failed",
       error: error.message,
     });
   }
@@ -103,7 +105,7 @@ exports.getEventById = async (req, res) => {
   try {
     const event = await Event.findById(req.params.id);
     if (!event) {
-      return res.status(404).json({ message: 'Event not found' });
+      return res.status(404).json({ message: "Event not found" });
     }
 
     const approvedCount = await Participation.countDocuments({
@@ -116,7 +118,9 @@ exports.getEventById = async (req, res) => {
       approvedParticipants: approvedCount,
     });
   } catch (err) {
-    res.status(500).json({ message: 'Error fetching event', error: err.message });
+    res
+      .status(500)
+      .json({ message: "Error fetching event", error: err.message });
   }
 };
 
@@ -134,7 +138,7 @@ exports.createEvent = async (req, res) => {
 
   const coverImage = req.file
     ? `/uploads/${req.file.filename}`
-    : req.body.coverImage || '';
+    : req.body.coverImage || "";
 
   if (
     !title ||
@@ -147,7 +151,7 @@ exports.createEvent = async (req, res) => {
   ) {
     return res.status(400).json({
       success: false,
-      message: 'All required fields must be provided',
+      message: "All required fields must be provided",
     });
   }
 
@@ -167,14 +171,14 @@ exports.createEvent = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Event created successfully',
+      message: "Event created successfully",
       event,
     });
   } catch (error) {
-    console.error('Error creating event:', error);
+    console.error("Error creating event:", error);
     res.status(500).json({
       success: false,
-      message: 'Failed to create event',
+      message: "Failed to create event",
       error: error.message,
     });
   }

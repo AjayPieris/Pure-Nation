@@ -1,33 +1,19 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const Sponsor = require('../models/Sponsor');
+const Sponsor = require("../models/Sponsor");
+const { getAllSponsors } = require("../controllers/sponsorController");
 
-// @desc    Get all featured sponsors for display
-// @route   GET /api/sponsors/featured-sponsors
-// @access  Public
-router.get('/featured-sponsors', async (req, res) => {
-  try {
-    const sponsors = await Sponsor.find({ isFeatured: true });
-    res.json(sponsors);
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: 'Failed to fetch featured sponsors',
-      error: error.message
-    });
-  }
-});
+// GET featured sponsors (no change needed)
+router.get("/all", getAllSponsors);
 
-// @desc    Submit a new sponsor request (from sponsor.html form)
-// @route   POST /api/sponsors/sponsors
-// @access  Public
-router.post('/sponsors', async (req, res) => {
+// POST new sponsor (change route path to '/')
+router.post("/", async (req, res) => {
   const { name, email, organization, phone, message } = req.body;
 
   if (!name || !email || !message) {
     return res.status(400).json({
       success: false,
-      message: 'Required fields missing: name, email, and message'
+      message: "Required fields missing: name, email, and message",
     });
   }
 
@@ -38,20 +24,20 @@ router.post('/sponsors', async (req, res) => {
       organization,
       phone,
       message,
-      isFeatured: false 
+      isFeatured: false,
     });
 
     await newSponsor.save();
 
     res.status(201).json({
       success: true,
-      message: 'Thank you for becoming a sponsor! We will contact you soon.'
+      message: "Thank you for becoming a sponsor! We will contact you soon.",
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Failed to submit sponsor request',
-      error: error.message
+      message: "Failed to submit sponsor request",
+      error: error.message,
     });
   }
 });

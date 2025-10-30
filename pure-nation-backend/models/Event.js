@@ -1,58 +1,65 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
 const EventSchema = new mongoose.Schema({
   title: {
     type: String,
     required: true,
-    trim: true
+    trim: true,
   },
 
   date: {
     type: Date,
-    required: true
+    required: true,
   },
 
   location: {
     type: String,
-    required: true
+    required: true,
   },
 
   description: {
     type: String,
-    required: true
+    required: true,
   },
 
   participants: [
     {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User'
-    }
+      ref: "User",
+    },
   ],
 
   coverImage: {
     type: String,
-    default: ''
+    default: "",
   },
 
   createdAt: {
     type: Date,
-    default: Date.now
+    default: Date.now,
   },
 
   durationHours: {
     type: Number,
-    required: true
+    required: true,
   },
 
   type: {
     type: String,
-    required: true
+    required: true,
   },
 
   maxParticipants: {
     type: Number,
-    required: true
-  }
+    required: true,
+  },
+
+  // ✅ Add this new status field
+  status: {
+    type: String,
+    enum: ["active", "completed"],
+    default: "active",
+  },
 });
 
-module.exports = mongoose.model('Event', EventSchema);
+module.exports = mongoose.model("Event", EventSchema);

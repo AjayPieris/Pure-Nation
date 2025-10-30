@@ -232,13 +232,8 @@
 
 
     <!-- Mobile Menu Toggle Script -->
-    <script>
-      document.getElementById("menuToggle").addEventListener("click", function () {
-        document.getElementById("navLinks").classList.toggle("show");
-      });
-    </script>
+    <!-- ... (HTML before remains unchanged) -->
 
-    <!-- Leaderboard Script + Auth -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("currentYear").textContent = new Date().getFullYear();
@@ -291,6 +286,10 @@
 
         function loadLeaderboard(data) {
           leaderboardContainer.innerHTML = "";
+
+          // ✅ Sort by points descending (highest first)
+          data.sort((a, b) => b.points - a.points);
+
           data.forEach((user, index) => {
             const row = document.createElement("div");
             row.className = `leaderboard-row rank-${index + 1}`;
@@ -330,8 +329,9 @@
           });
         });
 
-        fetchLeaderboard();
+        fetchLeaderboard(); // Load All Time by default
       });
     </script>
+
   </body>
 </html>
